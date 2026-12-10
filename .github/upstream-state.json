@@ -1,0 +1,50 @@
+{
+  "openwrt-dhcp-conf": {
+    "repo": "openwrt/openwrt",
+    "branch": "main",
+    "path": "package/network/services/dnsmasq/files/dhcp.conf",
+    "sha": "85767ac8fe8191d90f959e30d87f92ea3c75b4e1"
+  },
+  "openwrt-dropbear": {
+    "repo": "openwrt/openwrt",
+    "branch": "main",
+    "path": "package/network/services/dropbear/files/dropbear.config",
+    "sha": "83f6177dbf44fa92ecf6d2e1cda9f92cfc5fe849"
+  },
+  "openwrt-netifd": {
+    "repo": "openwrt/openwrt",
+    "branch": "main",
+    "path": "package/network/config/netifd",
+    "sha": "c783bec5f44143f8c535faaea65d28752819c6a4"
+  },
+  "openwrt-mac80211": {
+    "repo": "openwrt/openwrt",
+    "branch": "main",
+    "path": "package/kernel/mac80211",
+    "sha": "a1739ce3c0fb0c99f43598d915e862624e7ee41a"
+  },
+  "firewall4": {
+    "repo": "openwrt/firewall4",
+    "branch": "master",
+    "path": "root/etc/config/firewall",
+    "sha": "358d42144b72ff29d39fd2ba52f7fc19fe43dd03"
+  },
+  "odhcpd-readme": {
+    "repo": "openwrt/odhcpd",
+    "branch": "master",
+    "path": "README.md",
+    "sha": "ed4867c089cb6f11625477a216b0579ae7a5e81e"
+  },
+  "luci-wireless": {
+    "repo": "openwrt/luci",
+    "branch": "master",
+    "path": "modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js",
+    "sha": "5bdef07973eb9b1698c0be5166b69fc8bba5b989"
+  },
+  "luci-network": {
+    "repo": "openwrt/luci",
+    "branch": "master",
+    "path": "modules/luci-mod-network/htdocs/luci-static/resources/view/network",
+    "sha": "b300c9136133adacbfdcba6e98879d6bac4502f9"
+  }
+}

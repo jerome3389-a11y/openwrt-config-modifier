@@ -1,0 +1,47 @@
+name: Upstream watch
+
+# Weekly patrol of the upstream sources the config-modifier rules are
+# grounded in (see .github/scripts/upstream-watch.py). When a watched
+# source moves, it opens an Issue listing the new commits. The Issue
+# is a tripwire for review only -- this workflow never changes the
+# tool itself. Rule updates still need a human (or Muse) to verify
+# the semantics against source before they are applied.
+#
+# It does NOT auto-merge, auto-edit index.html, or trigger a deploy.
+# The only file it commits is .github/upstream-state.json (the
+# last-checked commit per source), so the next run only reports
+# genuinely new commits.
+
+on:
+  schedule:
+    # Monday 01:00 UTC (09:00 CST).
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check upstream sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 .github/scripts/upstream-watch.py
+
+      - name: Commit updated state
+        run: |
+          if git diff --quiet .github/upstream-state.json; then
+            echo "State unchanged, nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .github/upstream-state.json
+          git commit -m "Upstream watch: update last-checked commits"
+          git push
