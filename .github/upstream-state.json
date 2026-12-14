@@ -15,13 +15,13 @@
     "repo": "openwrt/openwrt",
     "branch": "main",
     "path": "package/network/config/netifd",
-    "sha": "c783bec5f44143f8c535faaea65d28752819c6a4"
+    "sha": "5bd4fc4c6adb2009c8658ab012a3cd6d4ba62c99"
   },
   "openwrt-mac80211": {
     "repo": "openwrt/openwrt",
     "branch": "main",
     "path": "package/kernel/mac80211",
-    "sha": "a1739ce3c0fb0c99f43598d915e862624e7ee41a"
+    "sha": "b9ebc82043de8975775d279ca3ebd7bd56b244f2"
   },
   "firewall4": {
     "repo": "openwrt/firewall4",
@@ -39,12 +39,12 @@
     "repo": "openwrt/luci",
     "branch": "master",
     "path": "modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js",
-    "sha": "5bdef07973eb9b1698c0be5166b69fc8bba5b989"
+    "sha": "1f499f0e2c9ebc386fe70a9f36d83c26d2199d61"
   },
   "luci-network": {
     "repo": "openwrt/luci",
     "branch": "master",
     "path": "modules/luci-mod-network/htdocs/luci-static/resources/view/network",
-    "sha": "b300c9136133adacbfdcba6e98879d6bac4502f9"
+    "sha": "1f499f0e2c9ebc386fe70a9f36d83c26d2199d61"
   }
 }
